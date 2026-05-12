@@ -69,7 +69,7 @@
 
     .top-bar {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 18px;
       z-index: 2;
@@ -82,7 +82,7 @@
     }
 
     .brand img {
-      height: 42px;
+      height: 60px;
       width: auto;
       filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.15));
     }
@@ -104,10 +104,37 @@
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
     }
 
+    .award-info {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding-right: 4px;
+    }
+
+    .award-info p {
+      margin: 0;
+      font-size: 8.5px;
+      line-height: 1.35;
+      color: var(--muted);
+      text-align: right;
+      max-width: 180px;
+      font-weight: 500;
+    }
+
+    .award-info strong {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
     .hero-copy {
       margin-top: 28px;
-      max-width: 104mm;
+      max-width: 100%;
       z-index: 2;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .eyebrow {
@@ -142,7 +169,7 @@
       color: var(--muted);
       font-size: 13.5px;
       line-height: 1.45;
-      max-width: 96mm;
+      max-width: 100%;
       font-weight: 400;
     }
 
@@ -215,13 +242,20 @@
       gap: 13px;
     }
 
+    .back header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
     .back-title {
       margin: 0;
       font-size: 26px;
       line-height: 1.04;
       letter-spacing: -0.035em;
       font-weight: 950;
-      max-width: 118mm;
+      max-width: 100%;
     }
 
     .module-grid {
@@ -438,7 +472,11 @@
       <div class="safe-area">
         <div class="top-bar">
           <div class="brand">
-            <img src="logo.png" alt="HACCP Pilot Logo" />
+            <img src="assets/haccp_white-removebg-preview.png" alt="HACCP Pilot Logo" />
+          </div>
+
+          <div class="award-info">
+            <p>Pierwsza w Polsce aplikacja HACCP nagrodzona prestiżową nagrodą na największych targach HoReCa w Europie Środkowo-Wschodniej <strong>EuroGastro 2026</strong></p>
           </div>
 
           <div class="award-badge">
@@ -447,7 +485,7 @@
         </div>
 
         <section class="hero-copy">
-          <div class="eyebrow">IoT UbiBot · Chmura Supabase · Alerty SMS</div>
+          <div class="eyebrow">IoT UbiBot · Bezpieczna Chmura · Alerty SMS</div>
           <h1>Twój biznes zawsze <span class="green">gotowy</span> na kontrolę.</h1>
           <p class="subtitle">Bez stresu, bez papieru. Zyskaj 100% cyfrowej automatyzacji dzięki architekturze Online-First od HACCP Pilot.</p>
         </section>
@@ -479,7 +517,7 @@
       <div class="safe-area">
         <header>
           <div class="eyebrow">Ekosystem, który pracuje w tle</div>
-          <h2 class="back-title">Zintegrowany ekosystem wsparcia, a nie tylko kolejna aplikacja z Internetu.</h2>
+          <h2 class="back-title">Zintegrowany ekosystem wsparcia, a nie tylko kolejna platforma z danymi.</h2>
         </header>
 
         <section class="module-grid" aria-label="Moduły HACCP Pilot">
@@ -494,8 +532,8 @@
           <article class="module">
             <div class="icon">☁️</div>
             <div>
-              <h3>Architektura Online-First & Chmura Supabase</h3>
-              <p>Dane spływają do bezpiecznej chmury Supabase. Edge Functions analizują ryzyko i wysyłają natychmiastowe powiadomienia.</p>
+              <h3>Architektura Online-First & Chmura</h3>
+              <p>Dane spływają do bezpiecznej bazy w chmurze. Zaawansowane algorytmy analizują ryzyko i wysyłają natychmiastowe powiadomienia.</p>
             </div>
           </article>
 
