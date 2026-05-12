@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Bottom sheet (offset) -->
+  <rect x="8" y="9" width="16" height="20" rx="1.5" fill="#D4AF37" opacity="0.5"/>
+  <!-- Middle sheet (offset) -->
+  <rect x="7" y="7" width="16" height="20" rx="1.5" fill="#D4AF37" opacity="0.75"/>
+  <!-- Top sheet body (with dog-ear cutout) -->
+  <path d="M6 5 L18 5 L22 9 L22 27 Q22 28.5 20.5 28.5 L6 28.5 Q4.5 28.5 4.5 27 L4.5 6.5 Q4.5 5 6 5Z" fill="#D4AF37"/>
+  <!-- Dog-ear fold triangle -->
+  <path d="M18 5 L22 9 L18 9 Z" fill="white" opacity="0.25"/>
+  <!-- Lines on paper -->
+  <line x1="8" y1="13" x2="18" y2="13" stroke="white" stroke-width="1" opacity="0.3"/>
+  <line x1="8" y1="16" x2="18" y2="16" stroke="white" stroke-width="1" opacity="0.3"/>
+  <line x1="8" y1="19" x2="15" y2="19" stroke="white" stroke-width="1" opacity="0.3"/>
+</svg>

@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<title>Raport Zużycia — Flutter mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#121212;
+    --surface:#1E1E1E;
+    --copper:#D2661E;
+    --copper-2:#B5571A;
+    --gold:#D4AF37;
+    --success:#2E7D32;
+    --error:#C62828;
+    --warning:#F9A825;
+    --text:#ECECEC;
+    --text-dim:rgba(236,236,236,0.62);
+    --text-faint:rgba(236,236,236,0.38);
+    --glass-fill: rgba(255,255,255,0.05);
+    --glass-border: rgba(255,255,255,0.15);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#0a0a0a;color:var(--text);font-family:'Work Sans',sans-serif;-webkit-font-smoothing:antialiased}
+  body{
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:40px 24px;
+    background:
+      radial-gradient(1100px 600px at 80% 10%, rgba(210,102,30,0.10), transparent 60%),
+      radial-gradient(900px 500px at 10% 90%, rgba(212,175,55,0.06), transparent 60%),
+      #0a0a0a;
+    gap:48px;
+  }
+
+  /* ────── stage layout ────── */
+  .stage{display:flex;gap:56px;align-items:flex-start}
+  .meta{
+    width:340px;color:var(--text-dim);font-size:13px;line-height:1.55;
+    position:sticky;top:40px;
+  }
+  .meta h1{
+    font-size:24px;color:var(--text);font-weight:700;letter-spacing:-0.01em;margin:0 0 6px;
+  }
+  .meta .sub{color:var(--copper);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:24px}
+  .meta dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:18px 0 0;font-family:'JetBrains Mono',monospace;font-size:11px}
+  .meta dt{color:var(--text-faint);text-transform:uppercase;letter-spacing:0.08em}
+  .meta dd{margin:0;color:var(--text)}
+  .meta .swatchrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .meta .sw{width:18px;height:18px;border-radius:4px;border:1px solid rgba(255,255,255,0.08)}
+  .meta .note{
+    margin-top:28px;padding:14px 16px;border-radius:10px;
+    background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+    font-size:12px;color:var(--text-dim);
+  }
+  .meta .note b{color:var(--gold);font-weight:600}
+
+  /* ────── phone frame ────── */
+  .phone{
+    width:392px;height:820px;border-radius:46px;
+    background:#000;
+    padding:10px;
+    border:1px solid #232323;
+    box-shadow:
+      0 50px 90px rgba(0,0,0,0.55),
+      0 0 0 1px rgba(255,255,255,0.04) inset,
+      0 0 60px rgba(210,102,30,0.06);
+    position:relative;
+    flex-shrink:0;
+  }
+  .screen{
+    width:100%;height:100%;border-radius:38px;overflow:hidden;
+    background:var(--bg);
+    position:relative;
+    display:flex;flex-direction:column;
+  }
+  /* notch */
+  .notch{
+    position:absolute;left:50%;top:18px;transform:translateX(-50%);
+    width:104px;height:30px;border-radius:18px;background:#000;z-index:50;
+  }
+  /* status bar */
+  .statusbar{
+    height:46px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;
+    font-size:14px;font-weight:600;flex-shrink:0;
+  }
+  .statusbar .right{display:flex;align-items:center;gap:6px;color:var(--text)}
+  .statusbar .right svg{display:block}
+
+  /* appbar */
+  .appbar{
+    display:flex;align-items:center;gap:14px;
+    padding:6px 18px 14px;flex-shrink:0;
+  }
+  .appbar .back{
+    width:38px;height:38px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .appbar h1{
+    font-size:20px;font-weight:600;margin:0;letter-spacing:-0.01em;color:var(--text);
+  }
+  .appbar .menu{margin-left:auto;display:flex;gap:6px}
+  .appbar .menu .dot{width:4px;height:4px;border-radius:50%;background:var(--text-dim)}
+
+  /* content scroll */
+  .content{
+    flex:1;overflow-y:auto;
+    padding:4px 16px 28px;
+    scrollbar-width:none;
+  }
+  .content::-webkit-scrollbar{display:none}
+
+  /* glassmorphism card */
+  .glass{
+    background:var(--glass-fill);
+    border:1px solid var(--glass-border);
+    border-radius:18px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset;
+  }
+
+  /* header card */
+  .headcard{
+    padding:18px 16px 18px;
+    margin-bottom:22px;
+    position:relative;overflow:hidden;
+  }
+  .headcard::before{
+    content:"";position:absolute;inset:-40% -20% auto auto;width:240px;height:240px;
+    background:radial-gradient(circle, rgba(210,102,30,0.22), transparent 65%);
+    pointer-events:none;
+  }
+  .headcard .label{
+    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.18em;
+    text-transform:uppercase;color:var(--text-faint);margin-bottom:14px;
+  }
+  .chips{display:flex;gap:10px}
+  .chip{
+    flex:1;border-radius:14px;padding:12px 12px 12px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.08);
+    display:flex;flex-direction:column;gap:6px;
+    position:relative;overflow:hidden;
+  }
+  .chip .dot{
+    width:8px;height:8px;border-radius:50%;
+  }
+  .chip .cap{
+    font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);
+    line-height:1.2;font-weight:500;
+  }
+  .chip .num{
+    font-size:26px;font-weight:700;line-height:1;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;
+  }
+  .chip .unit{font-size:11px;color:var(--text-faint);font-family:'JetBrains Mono',monospace}
+  .chip.usage .dot{background:var(--error);box-shadow:0 0 0 3px rgba(198,40,40,0.18)}
+  .chip.usage .num{color:#FF6B6B}
+  .chip.delivery .dot{background:var(--success);box-shadow:0 0 0 3px rgba(46,125,50,0.18)}
+  .chip.delivery .num{color:#7CC47F}
+  .chip.products .dot{background:var(--copper);box-shadow:0 0 0 3px rgba(210,102,30,0.22)}
+  .chip.products .num{color:var(--copper)}
+
+  /* section title */
+  .section-title{
+    display:flex;align-items:center;gap:10px;
+    padding:0 4px;margin:6px 0 12px;
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.18em;
+    text-transform:uppercase;color:var(--text-dim);font-weight:500;
+  }
+  .section-title .line{flex:1;height:1px;background:linear-gradient(90deg, rgba(255,255,255,0.10), transparent)}
+
+  /* chart card */
+  .chartcard{padding:16px 12px 12px;margin-bottom:22px}
+  .chart-header{
+    display:flex;justify-content:space-between;align-items:center;padding:0 4px 12px;
+  }
+  .chart-legend{display:flex;gap:14px}
+  .lg{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-dim);font-weight:500}
+  .lg .sw{width:10px;height:10px;border-radius:3px}
+  .chart-range{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-faint);letter-spacing:0.08em}
+
+  .chart-wrap{
+    position:relative;
+    height:180px;
+    display:flex;
+    padding:6px 0 0 4px;
+  }
+  .yaxis{
+    width:24px;display:flex;flex-direction:column;justify-content:space-between;
+    font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-faint);
+    text-align:right;padding-right:6px;padding-bottom:18px;padding-top:2px;
+  }
+  .plot{
+    flex:1;position:relative;
+    border-left:1px solid rgba(255,255,255,0.06);
+    padding-bottom:18px;
+  }
+  .gridlines{position:absolute;inset:0 0 18px 0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+  .gridlines div{height:1px;background:rgba(255,255,255,0.04);width:100%}
+  .bars{
+    position:relative;height:100%;display:flex;align-items:flex-end;gap:0;
+    padding:0 2px;
+  }
+  .day{
+    flex:1;height:calc(100% - 18px);display:flex;flex-direction:column;align-items:center;
+    justify-content:flex-end;position:relative;
+  }
+  .pair{display:flex;align-items:flex-end;gap:2px;height:100%;width:100%;justify-content:center}
+  .bar{
+    width:7px;border-radius:2px 2px 0 0;position:relative;
+    transition: filter 0.2s;
+  }
+  .bar.usage{
+    background: linear-gradient(180deg, #E03A3A, #C62828);
+    box-shadow: 0 0 8px rgba(198,40,40,0.45);
+  }
+  .bar.delivery{
+    background: linear-gradient(180deg, #3FA844, #2E7D32);
+    box-shadow: 0 0 8px rgba(46,125,50,0.4);
+  }
+  .day .lbl{
+    position:absolute;bottom:-16px;font-family:'JetBrains Mono',monospace;font-size:8.5px;
+    color:var(--text-faint);letter-spacing:0.02em;
+  }
+  .day.today .lbl{color:var(--copper);font-weight:600}
+  .day.today::after{
+    content:"";position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);
+    width:4px;height:4px;border-radius:50%;background:var(--copper);
+  }
+
+  /* movement list */
+  .movements{display:flex;flex-direction:column;gap:8px}
+  .mv{
+    padding:12px 14px;
+    display:flex;align-items:center;gap:12px;
+    border-radius:14px;
+  }
+  .mv .icon{
+    width:36px;height:36px;border-radius:10px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .mv .icon svg{display:block}
+  .mv .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .mv .name{font-size:14px;font-weight:500;color:var(--text);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mv .meta-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-dim);font-family:'JetBrains Mono',monospace}
+  .mv .badge{
+    font-size:9.5px;font-weight:700;letter-spacing:0.10em;
+    padding:3px 7px;border-radius:5px;
+    font-family:'Work Sans',sans-serif;
+  }
+  .badge.dostawa{background:rgba(46,125,50,0.16);color:#7CC47F;border:1px solid rgba(46,125,50,0.35)}
+  .badge.zuzycie{background:rgba(198,40,40,0.16);color:#FF6B6B;border:1px solid rgba(198,40,40,0.35)}
+  .mv .qty{
+    font-size:16px;font-weight:700;letter-spacing:-0.01em;
+    font-variant-numeric:tabular-nums;
+    flex-shrink:0;
+    text-align:right;min-width:64px;
+  }
+  .qty.plus{color:#7CC47F}
+  .qty.minus{color:#FF6B6B}
+  .mv .date{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--text-faint);min-width:42px;text-align:right;flex-shrink:0}
+
+  /* fab */
+  .fab{
+    position:absolute;right:18px;bottom:38px;
+    width:56px;height:56px;border-radius:18px;
+    background:linear-gradient(135deg, var(--copper), var(--copper-2));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow: 0 8px 24px rgba(210,102,30,0.45), 0 0 0 1px rgba(255,255,255,0.08) inset;
+    color:#fff;
+    z-index:30;
+  }
+
+  /* home indicator */
+  .home-indicator{
+    position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+    width:130px;height:4px;border-radius:2px;background:rgba(255,255,255,0.35);
+    z-index:40;
+  }
+
+  /* small caps helper */
+  .filename{
+    margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-faint);
+  }
+  .filename a{color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(212,175,55,0.4)}
+
+  @media (max-width: 900px){
+    .stage{flex-direction:column;align-items:center}
+    .meta{position:static;width:340px}
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <aside class="meta">
+    <div class="sub">CleaningReportScreen · Dark</div>
+    <h1>Raport Zużycia Środków Czystości</h1>
+    <p>Flutter widget mockup z glassmorphism cards, grouped fl_chart bars i listą ruchów magazynowych (30‑dniowe okno).</p>
+
+    <dl>
+      <dt>screen</dt><dd>cleaning_report_screen.dart</dd>
+      <dt>font</dt><dd>Work Sans</dd>
+      <dt>blur</dt><dd>12.0 sigma</dd>
+      <dt>fill</dt><dd>5% opacity</dd>
+      <dt>border</dt><dd>15% opacity</dd>
+      <dt>date</dt><dd>11.05.2026</dd>
+    </dl>
+
+    <div class="swatchrow" style="margin-top:14px">
+      <div class="sw" style="background:#121212" title="bg #121212"></div>
+      <div class="sw" style="background:#1E1E1E" title="surface"></div>
+      <div class="sw" style="background:#D2661E" title="copper"></div>
+      <div class="sw" style="background:#D4AF37" title="gold"></div>
+      <div class="sw" style="background:#2E7D32" title="success"></div>
+      <div class="sw" style="background:#C62828" title="error"></div>
+      <div class="sw" style="background:#F9A825" title="warning"></div>
+    </div>
+
+    <div class="note">
+      Kod Flutter dostępny w pliku <b>cleaning_report_screen.dart</b> — używa <code>fl_chart</code>, <code>BackdropFilter</code> oraz <code>google_fonts</code>.
+    </div>
+    <div class="filename">→ <a href="cleaning_report_screen.dart">cleaning_report_screen.dart</a></div>
+  </aside>
+
+  <!-- phone preview -->
+  <div class="phone">
+    <div class="screen">
+      <div class="notch"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <div class="right">
+          <!-- signal -->
+          <svg width="17" height="11" viewBox="0 0 17 11"><g fill="#ECECEC">
+            <rect x="0" y="7" width="3" height="4" rx="0.5"/>
+            <rect x="4.5" y="5" width="3" height="6" rx="0.5"/>
+            <rect x="9" y="3" width="3" height="8" rx="0.5"/>
+            <rect x="13.5" y="0" width="3" height="11" rx="0.5"/>
+          </g></svg>
+          <!-- wifi -->
+          <svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 11l2-2.5a3 3 0 00-4 0L8 11zm4-5L8 1 4 6a8 8 0 018 0zm3-3.5L8 -1 1 2.5a12 12 0 0114 0z" fill="#ECECEC"/></svg>
+          <!-- battery -->
+          <svg width="26" height="12" viewBox="0 0 26 12">
+            <rect x="0.5" y="0.5" width="22" height="11" rx="2.5" fill="none" stroke="#ECECEC" stroke-opacity="0.5"/>
+            <rect x="2" y="2" width="16" height="8" rx="1" fill="#ECECEC"/>
+            <rect x="23.5" y="3.5" width="2" height="5" rx="1" fill="#ECECEC" fill-opacity="0.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="appbar">
+        <div class="back">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ECECEC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </div>
+        <h1>Raport Zużycia</h1>
+        <div class="menu"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      </div>
+
+      <div class="content">
+
+        <!-- header glass card -->
+        <div class="glass headcard">
+          <div class="label">Podsumowanie · ostatnie 30 dni</div>
+          <div class="chips">
+            <div class="chip usage">
+              <div class="dot"></div>
+              <div class="cap">Zużycia 30d</div>
+              <div class="num">47</div>
+              <div class="unit">ruchów</div>
+            </div>
+            <div class="chip delivery">
+              <div class="dot"></div>
+              <div class="cap">Dostawy 30d</div>
+              <div class="num">18</div>
+              <div class="unit">ruchów</div>
+            </div>
+            <div class="chip products">
+              <div class="dot"></div>
+              <div class="cap">Produkty</div>
+              <div class="num">12</div>
+              <div class="unit">SKU</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- chart -->
+        <div class="section-title">
+          <span>Zużycie dzienne (14 dni)</span>
+          <span class="line"></span>
+        </div>
+        <div class="glass chartcard">
+          <div class="chart-header">
+            <div class="chart-legend">
+              <div class="lg"><div class="sw" style="background:#C62828"></div>Zużycie</div>
+              <div class="lg"><div class="sw" style="background:#2E7D32"></div>Dostawa</div>
+            </div>
+            <div class="chart-range">SZT/DZIEŃ</div>
+          </div>
+          <div class="chart-wrap">
+            <div class="yaxis">
+              <span>20</span><span>15</span><span>10</span><span>5</span><span>0</span>
+            </div>
+            <div class="plot">
+              <div class="gridlines"><div></div><div></div><div></div><div></div><div></div></div>
+              <div class="bars" id="bars"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- movements -->
+        <div class="section-title">
+          <span>Historia ruchów</span>
+          <span class="line"></span>
+        </div>
+        <div class="movements" id="movements"></div>
+
+      </div>
+
+      <!-- FAB -->
+      <div class="fab" title="Dodaj ruch">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </div>
+
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ── 14-day grouped bar data (ending 11.05.2026) ──
+  // [usage, delivery]
+  const days = [
+    {d:'28.04', u: 6, s: 0},
+    {d:'29.04', u: 9, s: 0},
+    {d:'30.04', u: 4, s:12},
+    {d:'01.05', u: 0, s: 0},
+    {d:'02.05', u: 3, s: 0},
+    {d:'03.05', u: 7, s: 0},
+    {d:'04.05', u: 5, s: 0},
+    {d:'05.05', u:11, s: 0},
+    {d:'06.05', u: 8, s:18},
+    {d:'07.05', u: 6, s: 0},
+    {d:'08.05', u:14, s: 0},
+    {d:'09.05', u: 9, s: 0},
+    {d:'10.05', u: 7, s: 0},
+    {d:'11.05', u:12, s: 4, today:true},
+  ];
+  const MAX = 20;
+  const barsEl = document.getElementById('bars');
+  days.forEach(day => {
+    const dayDiv = document.createElement('div');
+    dayDiv.className = 'day' + (day.today ? ' today' : '');
+    const pair = document.createElement('div');
+    pair.className = 'pair';
+    const u = document.createElement('div');
+    u.className = 'bar usage';
+    u.style.height = (day.u / MAX * 100) + '%';
+    if (day.u === 0) u.style.height = '2px', u.style.opacity = '0.15';
+    const s = document.createElement('div');
+    s.className = 'bar delivery';
+    s.style.height = (day.s / MAX * 100) + '%';
+    if (day.s === 0) s.style.height = '2px', s.style.opacity = '0.15';
+    pair.appendChild(u); pair.appendChild(s);
+    const lbl = document.createElement('div');
+    lbl.className = 'lbl'; lbl.textContent = day.d;
+    dayDiv.appendChild(pair); dayDiv.appendChild(lbl);
+    barsEl.appendChild(dayDiv);
+  });
+
+  // ── movements list ──
+  const movements = [
+    { name:'Płyn do mycia podłóg Domestos 5L', qty:-3, type:'use', date:'11.05' },
+    { name:'Rękawice nitrylowe M (op. 100 szt.)', qty:-2, type:'use', date:'11.05' },
+    { name:'Mydło w pianie antybakteryjne 1L', qty:+24, type:'add', date:'11.05' },
+    { name:'Ręczniki papierowe Z-Z (karton)', qty:-4, type:'use', date:'10.05' },
+    { name:'Płyn do dezynfekcji powierzchni 5L', qty:-1, type:'use', date:'10.05' },
+    { name:'Worki na śmieci 120L (rolka 25 szt.)', qty:-6, type:'use', date:'09.05' },
+    { name:'Odkamieniacz do zmywarki 1kg', qty:+12, type:'add', date:'06.05' },
+    { name:'Pasta do szorowania Cif 750ml', qty:-2, type:'use', date:'08.05' },
+  ];
+  const mvEl = document.getElementById('movements');
+  const iconUse = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l-4-4 4-4"/><path d="M3 9h12a5 5 0 0 1 5 5v6"/></svg>`;
+  const iconAdd = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7CC47F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11l4 4-4 4"/><path d="M21 15H9a5 5 0 0 1-5-5V4"/></svg>`;
+
+  movements.forEach(m => {
+    const row = document.createElement('div');
+    row.className = 'glass mv';
+    const isAdd = m.type === 'add';
+    row.innerHTML = `
+      <div class="icon">${isAdd ? iconAdd : iconUse}</div>
+      <div class="body">
+        <div class="name">${m.name}</div>
+        <div class="meta-row">
+          <span class="badge ${isAdd ? 'dostawa' : 'zuzycie'}">${isAdd ? 'DOSTAWA' : 'ZUŻYCIE'}</span>
+          <span class="date">${m.date}</span>
+        </div>
+      </div>
+      <div class="qty ${isAdd ? 'plus' : 'minus'}">${isAdd ? '+' : ''}${m.qty}</div>
+    `;
+    mvEl.appendChild(row);
+  });
+</script>
+</body>
+</html>

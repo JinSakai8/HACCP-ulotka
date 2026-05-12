@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <!-- Open book / menu left page -->
+  <path d="M12 5 Q8 4 4 5 L4 19 Q8 18 12 19 Z" stroke="#D4AF37" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+  <!-- Open book right page -->
+  <path d="M12 5 Q16 4 20 5 L20 19 Q16 18 12 19 Z" stroke="#D4AF37" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+  <!-- Lines on left page (menu items) -->
+  <line x1="6" y1="9" x2="10" y2="9" stroke="#D4AF37" stroke-width="1" stroke-linecap="round"/>
+  <line x1="6" y1="12" x2="10" y2="12" stroke="#D4AF37" stroke-width="1" stroke-linecap="round"/>
+  <line x1="6" y1="15" x2="10" y2="15" stroke="#D4AF37" stroke-width="1" stroke-linecap="round"/>
+  <!-- Fork on right page -->
+  <line x1="15" y1="7" x2="15" y2="17" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="13.5" y1="7" x2="13.5" y2="11" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="16.5" y1="7" x2="16.5" y2="11" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M13.5 11 Q13.5 13 15 13 Q16.5 13 16.5 11" stroke="#D4AF37" stroke-width="1.2" fill="none"/>
+</svg>

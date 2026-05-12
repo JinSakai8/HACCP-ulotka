@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Van body -->
+  <rect x="4" y="24" width="50" height="24" rx="3" fill="#D4AF37"/>
+  <!-- Cab roof section -->
+  <path d="M38 24 L38 14 L54 24 Z" fill="#D4AF37"/>
+  <!-- Windshield -->
+  <path d="M40 23 L40 16 L52 23 Z" fill="#B8921A"/>
+  <!-- Cargo window -->
+  <rect x="8" y="28" width="16" height="10" rx="2" fill="#B8921A"/>
+  <!-- Door line -->
+  <rect x="30" y="26" width="2" height="20" rx="1" fill="#B8921A"/>
+  <!-- Front wheel -->
+  <circle cx="48" cy="50" r="7" fill="#9E7E1E"/>
+  <circle cx="48" cy="50" r="3.5" fill="#D4AF37"/>
+  <!-- Rear wheel -->
+  <circle cx="16" cy="50" r="7" fill="#9E7E1E"/>
+  <circle cx="16" cy="50" r="3.5" fill="#D4AF37"/>
+  <!-- Undercarriage line -->
+  <rect x="4" y="46" width="50" height="3" rx="1.5" fill="#B8921A"/>
+</svg>

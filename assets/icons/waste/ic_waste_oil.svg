@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Canister body -->
+  <rect x="7" y="11" width="16" height="17" rx="2" fill="#D4AF37"/>
+  <!-- Canister top/cap area -->
+  <rect x="10" y="8" width="10" height="4" rx="1.5" fill="#D4AF37"/>
+  <!-- Spout/neck -->
+  <rect x="13" y="5" width="4" height="4" rx="1" fill="#D4AF37"/>
+  <!-- Handle -->
+  <path d="M21 12 Q26 12 26 17 Q26 22 21 22" stroke="#D4AF37" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- Oil drop -->
+  <path d="M16 15 Q18 17 18 19 Q18 21.2 16 21.2 Q14 21.2 14 19 Q14 17 16 15Z" fill="white" opacity="0.35"/>
+</svg>

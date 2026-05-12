@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Clipboard body -->
+  <rect x="10" y="10" width="38" height="46" rx="3" fill="#D4AF37"/>
+  <!-- Clipboard clip -->
+  <rect x="22" y="6" width="14" height="8" rx="3" fill="#B8921A"/>
+  <rect x="25" y="4" width="8" height="6" rx="3" fill="#D4AF37"/>
+  <!-- Clipboard lines (checklist) -->
+  <rect x="16" y="22" width="20" height="3" rx="1.5" fill="#B8921A"/>
+  <rect x="16" y="30" width="16" height="3" rx="1.5" fill="#B8921A"/>
+  <!-- Checkmark on first line -->
+  <path d="M38 20 L41 23 L46 17" stroke="#B8921A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Mini truck (bottom right corner, overlay) -->
+  <rect x="34" y="42" width="20" height="12" rx="2" fill="#9E7E1E"/>
+  <!-- Truck cab -->
+  <path d="M46 42 L46 38 L54 42 Z" fill="#9E7E1E"/>
+  <!-- Truck window -->
+  <path d="M47 41.5 L47 38.5 L53 41.5 Z" fill="#D4AF37"/>
+  <!-- Truck wheels -->
+  <circle cx="39" cy="55" r="4" fill="#7A6010"/>
+  <circle cx="39" cy="55" r="2" fill="#D4AF37"/>
+  <circle cx="51" cy="55" r="4" fill="#7A6010"/>
+  <circle cx="51" cy="55" r="2" fill="#D4AF37"/>
+</svg>

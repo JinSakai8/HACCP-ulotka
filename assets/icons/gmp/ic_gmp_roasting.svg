@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Flame center -->
+  <path d="M32 6 C29 12 24 15 26 22 C27 26 32 28 32 28 C32 28 37 26 38 22 C40 15 35 12 32 6Z" fill="#D4AF37"/>
+  <!-- Flame left -->
+  <path d="M22 14 C20 18 17 20 19 25 C20 27.5 23 28.5 25 27 C23 23 24 19 22 14Z" fill="#D4AF37"/>
+  <!-- Flame right -->
+  <path d="M42 14 C44 18 47 20 45 25 C44 27.5 41 28.5 39 27 C41 23 40 19 42 14Z" fill="#D4AF37"/>
+  <!-- Flame inner highlight -->
+  <path d="M32 12 C30.5 16 28 18 29 22 C29.5 24 32 25 32 25 C32 25 34.5 24 35 22 C36 18 33.5 16 32 12Z" fill="#B8921A"/>
+  <!-- Grill bars -->
+  <rect x="10" y="34" width="44" height="4" rx="2" fill="#D4AF37"/>
+  <rect x="10" y="42" width="44" height="4" rx="2" fill="#D4AF37"/>
+  <rect x="10" y="50" width="44" height="4" rx="2" fill="#D4AF37"/>
+  <!-- Grill side supports -->
+  <rect x="8" y="32" width="4" height="26" rx="2" fill="#B8921A"/>
+  <rect x="52" y="32" width="4" height="26" rx="2" fill="#B8921A"/>
+</svg>

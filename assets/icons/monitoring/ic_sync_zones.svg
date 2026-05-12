@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <!-- Outer sync circle arc top-right -->
+  <path d="M12 4 A8 8 0 0 1 20 12" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Arrow head top arc -->
+  <polyline points="17,9 20,12 17,15" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Outer sync circle arc bottom-left -->
+  <path d="M12 20 A8 8 0 0 1 4 12" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Arrow head bottom arc -->
+  <polyline points="7,15 4,12 7,9" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center dot (zone) -->
+  <circle cx="12" cy="12" r="2" fill="#FFFFFF"/>
+</svg>

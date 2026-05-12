@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="20" height="20">
+  <!-- Thermometer stem -->
+  <rect x="8.5" y="2" width="3" height="11" rx="1.5" stroke="#FFFFFF" stroke-width="1.5" fill="none"/>
+  <!-- Bulb -->
+  <circle cx="10" cy="15" r="3" stroke="#FFFFFF" stroke-width="1.5" fill="none"/>
+  <!-- Fill level inside stem -->
+  <rect x="9.5" y="7" width="1" height="6" rx="0.5" fill="#FFFFFF"/>
+  <!-- Tick marks -->
+  <line x1="11.5" y1="4.5" x2="13" y2="4.5" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round"/>
+  <line x1="11.5" y1="7" x2="13" y2="7" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round"/>
+  <line x1="11.5" y1="9.5" x2="13" y2="9.5" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round"/>
+</svg>

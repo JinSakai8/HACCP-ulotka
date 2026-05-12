@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HACCP Pilot — Ulotka A5 dwustronna</title>
+  <style>
+    :root {
+      --bg: #121A2F;
+      --bg-2: #18223B;
+      --bg-3: #0C1222;
+      --white: #F8FAFC;
+      --muted: #B8C2D8;
+      --green: #00C853;
+      --green-soft: rgba(0, 200, 83, 0.14);
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --line: rgba(255, 255, 255, 0.12);
+      --shadow: rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px;
+      background: #EEF1F6;
+      font-family: Inter, Montserrat, Roboto, Arial, sans-serif;
+      color: var(--white);
+    }
+
+    .print-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .page-label {
+      width: 148mm;
+      max-width: 100%;
+      color: #1F2937;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    .flyer-page {
+      position: relative;
+      width: 148mm;
+      height: 210mm;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(0, 200, 83, 0.16), transparent 28%),
+        radial-gradient(circle at 88% 10%, rgba(212, 175, 55, 0.14), transparent 24%),
+        linear-gradient(145deg, #121A2F 0%, #0C1222 100%);
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.32);
+    }
+
+    .safe-area {
+      position: absolute;
+      inset: 10mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      z-index: 2;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      height: 42px;
+      width: auto;
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.15));
+    }
+
+    .award-badge {
+      width: 90px;
+      height: 90px;
+      flex: 0 0 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .award-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
+    }
+
+    .hero-copy {
+      margin-top: 28px;
+      max-width: 104mm;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(0, 200, 83, 0.32);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 15px 0 0;
+      font-size: 36px;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      font-weight: 950;
+    }
+
+    .green {
+      color: var(--green);
+    }
+
+    .subtitle {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.45;
+      max-width: 96mm;
+      font-weight: 400;
+    }
+
+    .hero-image {
+      margin-top: 15px;
+      height: 75mm;
+      border-radius: 22px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: radial-gradient(circle at center, #1C273F 0%, #070B14 100%);
+      box-shadow: 0 24px 42px var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      height: 95%;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 20px rgba(0, 200, 83, 0.2));
+    }
+
+
+    .benefit-strip {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 15px;
+    }
+
+    .benefit {
+      min-height: 34mm;
+      border-radius: 16px;
+      padding: 12px 9px;
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.10);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 200, 83, 0.42);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      background: var(--green-soft);
+    }
+
+    .benefit p {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.3;
+      font-weight: 800;
+    }
+
+    /* BACK */
+    .back .safe-area {
+      gap: 13px;
+    }
+
+    .back-title {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      font-weight: 950;
+      max-width: 118mm;
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .module {
+      min-height: auto;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.105);
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+    }
+
+    .module h3 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      line-height: 1.15;
+      color: var(--white);
+      font-weight: 900;
+    }
+
+    .module p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 10.5px;
+      line-height: 1.45;
+    }
+
+    .trust-band {
+      padding: 16px;
+      border-radius: 17px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.075), rgba(0,200,83,0.07));
+      border: 1px solid rgba(255,255,255,0.12);
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .trust-band p {
+      margin: 0;
+      color: var(--white);
+      font-size: 10.5px;
+      line-height: 1.45;
+      font-weight: 650;
+    }
+
+    .trust-band strong {
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .cta-section {
+      margin-top: auto;
+      padding: 14px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(212, 175, 55, 0.18), transparent 24%),
+        linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.035));
+      border: 1px solid rgba(255,255,255,0.13);
+    }
+
+    .cta-section h2 {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      font-weight: 950;
+    }
+
+    .cta-button {
+      margin-top: 12px;
+      display: block;
+      width: 100%;
+      padding: 14px 10px;
+      text-align: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #00C853, #00A344);
+      color: #06120B;
+      font-size: 12px;
+      line-height: 1.15;
+      font-weight: 950;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 14px 30px rgba(0, 200, 83, 0.26);
+    }
+
+    .footer-contact {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 10px;
+      align-items: end;
+      margin-top: 10px;
+    }
+
+    .person-card {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1.5px solid var(--green);
+      background: rgba(255,255,255,0.05);
+      object-fit: cover;
+    }
+
+    .person-text strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .person-text span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 9px;
+      line-height: 1.25;
+    }
+
+    .digital-card {
+      display: grid;
+      grid-template-columns: 1fr 36px;
+      gap: 8px;
+      align-items: center;
+      justify-items: end;
+    }
+
+    .url {
+      font-size: 13px;
+      font-weight: 950;
+      color: var(--white);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .qr-code {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--white);
+      border-radius: 4px;
+      background: var(--white);
+    }
+
+    .qr-caption {
+      grid-column: 1 / -1;
+      color: var(--muted);
+      font-size: 8px;
+      text-align: right;
+      margin-top: -5px;
+    }
+
+    .decor-ring {
+      position: absolute;
+      right: -28mm;
+      bottom: -28mm;
+      width: 90mm;
+      height: 90mm;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 200, 83, 0.18);
+      opacity: 0.8;
+    }
+
+    .decor-ring::after {
+      content: "";
+      position: absolute;
+      inset: 12mm;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    @page {
+      size: A5 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: #fff;
+      }
+
+      .page-label {
+        display: none;
+      }
+
+      .print-wrapper {
+        gap: 0;
+      }
+
+      .flyer-page {
+        box-shadow: none;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+<main class="print-wrapper">
+    <div class="page-label">Strona 1 — Front</div>
+    <section class="flyer-page front" aria-label="HACCP Pilot ulotka A5 front">
+      <div class="decor-ring"></div>
+      <div class="safe-area">
+        <div class="top-bar">
+          <div class="brand">
+            <img src="logo.png" alt="HACCP Pilot Logo" />
+          </div>
+
+          <div class="award-badge">
+            <img src="Nagroda.png" alt="EuroGastro 2026 Award" />
+          </div>
+        </div>
+
+        <section class="hero-copy">
+          <div class="eyebrow">IoT UbiBot · Chmura Supabase · Alerty SMS</div>
+          <h1>Twój biznes zawsze <span class="green">gotowy</span> na kontrolę.</h1>
+          <p class="subtitle">Bez stresu, bez papieru. Zyskaj 100% cyfrowej automatyzacji dzięki architekturze Online-First od HACCP Pilot.</p>
+        </section>
+
+        <section class="hero-image" aria-label="Hero image: tablet HACCP Pilot w kuchni komercyjnej">
+          <img src="ciemny.jpeg" alt="HACCP Pilot App">
+        </section>
+
+        <section class="benefit-strip" aria-label="Najważniejsze korzyści">
+          <div class="benefit">
+            <div class="icon">24</div>
+            <p>Ochrona zapasów 24/7<br />(Alerty SMS)</p>
+          </div>
+          <div class="benefit">
+            <div class="icon">PDF</div>
+            <p>Gotowe raporty<br />dla Sanepidu</p>
+          </div>
+          <div class="benefit">
+            <div class="icon">PIN</div>
+            <p>Prosta praca dla załogi<br />(Kod PIN)</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <div class="page-label">Strona 2 — Back</div>
+    <section class="flyer-page back" aria-label="HACCP Pilot ulotka A5 rewers">
+      <div class="decor-ring"></div>
+      <div class="safe-area">
+        <header>
+          <div class="eyebrow">Ekosystem, który pracuje w tle</div>
+          <h2 class="back-title">Zintegrowany ekosystem wsparcia, a nie tylko kolejna aplikacja z Internetu.</h2>
+        </header>
+
+        <section class="module-grid" aria-label="Moduły HACCP Pilot">
+          <article class="module">
+            <div class="icon">℃</div>
+            <div>
+              <h3>Monitoring Temperatur IoT (UbiBot)</h3>
+              <p>Przemysłowe sensory WS1P-B mierzą temp. 24/7. Alert SMS w razie awarii chłodni.</p>
+            </div>
+          </article>
+
+          <article class="module">
+            <div class="icon">☁️</div>
+            <div>
+              <h3>Architektura Online-First & Chmura Supabase</h3>
+              <p>Dane spływają do bezpiecznej chmury Supabase. Edge Functions analizują ryzyko i wysyłają natychmiastowe powiadomienia.</p>
+            </div>
+          </article>
+
+          <article class="module">
+            <div class="icon">✓</div>
+            <div>
+              <h3>Higiena GHP i Procesy GMP</h3>
+              <p>Checklisty na wytrzymałym tablecie (IP68). Koniec z papierowymi kartkami.</p>
+            </div>
+          </article>
+
+          <article class="module">
+            <div class="icon">PDF</div>
+            <div>
+              <h3>Kadry i Raporty PDF</h3>
+              <p>Automatyczne raporty dla Sanepidu. Dashboard badań sanitarnych pracowników.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="trust-band" aria-label="Pełna usługa wdrożeniowa">
+          <div class="icon">IP68</div>
+          <p><strong>Zapewniamy pełne wdrożenie hybrydowe:</strong> Instalujemy niezawodny sprzęt — Sensory + Wodoodporne Tablety IP68 — oraz szkolimy Twój personel na miejscu, bez przerywania pracy kuchni. Pełna bezpieczna izolacja danych.</p>
+        </section>
+
+        <section class="cta-section" aria-label="Call to action">
+          <h2>Zabezpiecz swój biznes. <span class="green">Odzyskaj spokój umysłu.</span></h2>
+          <div class="cta-button">Zamów bezpłatne demo i audyt w Twoim lokalu</div>
+
+          <footer class="footer-contact">
+            <div class="person-card">
+              <img src="zdjecie.jpg" alt="Tomasz Rogala" class="avatar" />
+              <div class="person-text">
+                <strong>Tomasz Rogala</strong>
+                <span>tel. 880 103 113<br />tomasz.rogala@flowsforge.com</span>
+              </div>
+            </div>
+
+            <div class="digital-card">
+              <div class="url">www.haccppilot.pl</div>
+              <img src="qrcode_www.haccppilot.pl.png" alt="QR Code" class="qr-code" />
+              <div class="qr-caption">Zeskanuj kod QR i umów demo w 30 sekund</div>
+            </div>
+          </footer>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
